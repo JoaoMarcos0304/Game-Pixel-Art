@@ -1,0 +1,271 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+body {
+  margin: 0;
+  padding-top: 85px;
+  padding-bottom: 70px;
+  height: 100vh;
+  box-sizing: border-box;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: 'Press Start 2P', cursive;
+  background-color: #f0e6ff;
+}
+
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: #9d72ff;
+  color: white;
+  padding: 10px 0;
+  box-shadow: 0 4px 0 #6a49c4;
+  z-index: 1000;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 2.5rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  text-shadow: 3px 3px 0px #ff7eb9;
+}
+
+header p {
+  margin: 10px 0 0 0;
+  font-size: 0.7rem;
+  color: #ffe0f0;
+  opacity: 0.9;
+}
+
+footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background-color: #9d72ff;
+  padding: 15px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  border-top: 4px solid #6a49c4;
+  z-index: 1000;
+}
+
+footer p {
+  margin: 0;
+  font-family: 'Press Start 2P', cursive;
+  font-size: 0.6rem;
+  color: #ffe0f0;
+  text-align: center;
+}
+
+.social-links {
+  display: flex;
+  gap: 20px;
+}
+
+.social-links a {
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+
+.social-links svg {
+  width: 25px;
+  height: 25px;
+  fill: #ffe0f0;
+  filter: drop-shadow(2px 2px 0px #6a49c4);
+}
+
+.social-links a:hover {
+  transform: translateY(-3px);
+  fill: #ffffff;
+}
+
+#quadroPixels {
+  display: flex;
+  flex-wrap: wrap;
+  width: 420px;
+  height: 420px;
+  background-color: white;
+  border: 8px solid #6a49c4;
+  border-radius: 4px;
+  box-shadow: 8px 8px 0px #ff7eb9;
+  margin: 30px auto;
+  line-height: 0;
+  overflow: hidden;
+}
+
+.pixelBase, .pixelMedio, .pixelGrande {
+  background-color: white;
+  border: 1px solid #f0f0f0;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+.pixelBase {
+  width: 42px;
+  height: 42px;
+}
+
+.pixelMedio {
+  width: 28px;
+  height: 28px;
+}
+
+.pixelGrande {
+  width: 14px;
+  height: 14px;
+}
+
+#secTamanho {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  background-color: #ffffff;
+  border: 4px solid #6a49c4;
+  padding: 10px 20px;
+  margin: 5px auto;
+  width: fit-content;
+  box-shadow: 4px 4px 0px #9d72ff;
+  border-radius: 4px;
+}
+
+#secTamanho p {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 0.55rem;
+  color: #6a49c4;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+#secTamanho button {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 0.6rem;
+  color: white;
+  padding: 8px 12px;
+  cursor: pointer;
+  transition: all 0.1s;
+  image-rendering: pixelated;
+  background-color: #ff7eb9;
+  border: none;
+  border-bottom: 5px solid #c44d85;
+}
+
+#secTamanho button:hover {
+  transform: translateY(-2px);
+}
+
+/* O container que segura o quadro e as ferramentas */
+#areaJogo {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 25px;
+  margin: 15px auto;
+  width: fit-content;
+}
+
+/* Estilo da Seção de Utilidades (Paleta + Botões) */
+#secUtilidades {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  background-color: white;
+  border: 4px solid #6a49c4;
+  padding: 15px;
+  box-shadow: 6px 6px 0px #9d72ff;
+  border-radius: 4px;
+}
+
+/* Grid da Paleta de Cores (2 colunas para ficar compacto) */
+#paletaCores {
+  display: grid;
+  grid-template-columns: repeat(2, 40px);
+  gap: 10px;
+  justify-content: center;
+}
+
+#paletaCores div {
+  width: 40px;
+  height: 40px;
+  border: 3px solid #6a49c4;
+  cursor: pointer;
+  transition: transform 0.1s;
+  box-sizing: border-box;
+}
+
+#paletaCores div:hover {
+  transform: scale(1.1);
+  border-color: #ff7eb9;
+}
+
+/* Div das ferramentas (Limpar e Borracha) */
+#ferramentas {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+#ferramentas button {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 0.5rem;
+  padding: 10px 5px;
+  color: white;
+  border: none;
+  cursor: pointer;
+  text-transform: uppercase;
+}
+
+#ferrLimpar {
+  background-color: #ff5252;
+  border-bottom: 4px solid #b71c1c;
+}
+
+#ferrBorracha {
+  background-color: #9e9e9e;
+  border-bottom: 4px solid #616161;
+}
+
+#ferrNovas {
+  background-color: #4ecdc4;
+  border-bottom: 4px solid #2e7d32;
+}
+
+#aviso-desenvolvimento {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background-color: #1e1e24;
+  color: #ffffff;
+  padding: 16px 24px;
+  border-radius: 8px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  font-family: sans-serif;
+  z-index: 9999;
+  border-left: 5px solid #0077b5;
+  animation: deslizar 0.3s ease-out;
+}
+
+/* Animação para surgir suavemente do lado direito */
+@keyframes deslizar {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
