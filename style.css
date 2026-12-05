@@ -1,23 +1,32 @@
 @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
 
+/* Tamanho do quadro: 420px no desktop, encolhe para caber em telas menores */
+:root {
+  --lado-quadro: min(420px, calc(100vw - 48px));
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
-  padding-top: 85px;
-  padding-bottom: 70px;
-  height: 100vh;
-  box-sizing: border-box;
-  overflow: hidden;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: hidden;
   display: flex;
   flex-direction: column;
   align-items: center;
   font-family: 'Press Start 2P', cursive;
   background-color: #f0e6ff;
+  /* grade discreta de fundo, lembrando papel quadriculado de sprites */
+  background-image:
+    linear-gradient(rgba(106, 73, 196, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(106, 73, 196, 0.06) 1px, transparent 1px);
+  background-size: 24px 24px;
 }
 
 header {
-  position: fixed;
-  top: 0;
-  left: 0;
   width: 100%;
   display: flex;
   flex-direction: column;
@@ -25,14 +34,16 @@ header {
   justify-content: center;
   background-color: #9d72ff;
   color: white;
-  padding: 10px 0;
+  padding: 14px 16px 12px;
   box-shadow: 0 4px 0 #6a49c4;
-  z-index: 1000;
+  text-align: center;
+  position: relative;
+  z-index: 1;
 }
 
 header h1 {
   margin: 0;
-  font-size: 2.5rem;
+  font-size: clamp(1.1rem, 5vw, 2.5rem);
   text-transform: uppercase;
   letter-spacing: 2px;
   text-shadow: 3px 3px 0px #ff7eb9;
@@ -40,30 +51,39 @@ header h1 {
 
 header p {
   margin: 10px 0 0 0;
-  font-size: 0.7rem;
+  font-size: clamp(0.5rem, 1.8vw, 0.7rem);
+  line-height: 1.6;
   color: #ffe0f0;
   opacity: 0.9;
 }
 
+main {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  padding: 32px 16px;
+}
+
 footer {
-  position: fixed;
-  bottom: 0;
-  left: 0;
   width: 100%;
   background-color: #9d72ff;
-  padding: 15px 0;
+  padding: 14px 16px;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 10px;
   border-top: 4px solid #6a49c4;
-  z-index: 1000;
 }
 
 footer p {
   margin: 0;
   font-family: 'Press Start 2P', cursive;
   font-size: 0.6rem;
+  line-height: 1.6;
   color: #ffe0f0;
   text-align: center;
 }
@@ -90,53 +110,58 @@ footer p {
   fill: #ffffff;
 }
 
+/* ---------- Quadro de pixels ---------- */
+
 #quadroPixels {
-  display: flex;
-  flex-wrap: wrap;
-  width: 420px;
-  height: 420px;
+  display: grid;
+  grid-template-columns: repeat(var(--tamanho, 10), 1fr);
+  grid-template-rows: repeat(var(--tamanho, 10), 1fr);
+  width: var(--lado-quadro);
+  height: var(--lado-quadro);
+  box-sizing: content-box;
+  flex-shrink: 0;
   background-color: white;
   border: 8px solid #6a49c4;
   border-radius: 4px;
   box-shadow: 8px 8px 0px #ff7eb9;
-  margin: 30px auto;
+  margin: 0;
   line-height: 0;
   overflow: hidden;
+  cursor: crosshair;
+  touch-action: none; /* permite desenhar arrastando o dedo sem rolar a página */
+  user-select: none;
+  -webkit-user-select: none;
 }
 
+/* Cursor da borracha: um pequeno bloco em pixel art, com fallback nativo */
+#quadroPixels.modoBorracha {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' shape-rendering='crispEdges'%3E%3Crect x='4' y='4' width='16' height='16' fill='%23ffffff' stroke='%236a49c4' stroke-width='2'/%3E%3Crect x='5' y='5' width='14' height='6' fill='%23ff7eb9'/%3E%3C/svg%3E") 12 12, cell;
+}
+
+/* A cor de fundo destas classes é a cor original dos pixels (usada pela borracha) */
 .pixelBase, .pixelMedio, .pixelGrande {
   background-color: white;
   border: 1px solid #f0f0f0;
-  cursor: pointer;
-  box-sizing: border-box;
+  cursor: inherit;
+  min-width: 0;
+  min-height: 0;
 }
 
-.pixelBase {
-  width: 42px;
-  height: 42px;
-}
-
-.pixelMedio {
-  width: 28px;
-  height: 28px;
-}
-
-.pixelGrande {
-  width: 14px;
-  height: 14px;
-}
+/* ---------- Seletor de tamanho ---------- */
 
 #secTamanho {
   display: flex;
   flex-direction: row;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 15px;
+  gap: 12px 15px;
   background-color: #ffffff;
   border: 4px solid #6a49c4;
-  padding: 10px 20px;
-  margin: 5px auto;
+  padding: 12px 20px;
+  margin: 0;
   width: fit-content;
+  max-width: 100%;
   box-shadow: 4px 4px 0px #9d72ff;
   border-radius: 4px;
 }
@@ -144,9 +169,11 @@ footer p {
 #secTamanho p {
   font-family: 'Press Start 2P', cursive;
   font-size: 0.55rem;
+  line-height: 1.6;
   color: #6a49c4;
   margin: 0;
   text-transform: uppercase;
+  text-align: center;
 }
 
 #secTamanho button {
@@ -155,16 +182,15 @@ footer p {
   color: white;
   padding: 8px 12px;
   cursor: pointer;
-  transition: all 0.1s;
+  transition: transform 0.1s, border-bottom-width 0.1s;
   image-rendering: pixelated;
   background-color: #ff7eb9;
   border: none;
   border-bottom: 5px solid #c44d85;
+  border-radius: 2px;
 }
 
-#secTamanho button:hover {
-  transform: translateY(-2px);
-}
+/* ---------- Área do jogo ---------- */
 
 /* O container que segura o quadro e as ferramentas */
 #areaJogo {
@@ -172,60 +198,121 @@ footer p {
   flex-direction: row;
   align-items: flex-start;
   justify-content: center;
-  gap: 25px;
-  margin: 15px auto;
+  gap: 32px;
+  margin: 0;
   width: fit-content;
+  max-width: 100%;
 }
 
 /* Estilo da Seção de Utilidades (Paleta + Botões) */
 #secUtilidades {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 10px;
+  width: 236px;
   background-color: white;
   border: 4px solid #6a49c4;
-  padding: 15px;
+  padding: 16px;
   box-shadow: 6px 6px 0px #9d72ff;
   border-radius: 4px;
 }
 
-/* Grid da Paleta de Cores (2 colunas para ficar compacto) */
+/* Rótulos discretos no estilo HUD */
+.rotulo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.45rem;
+  color: #9d72ff;
+  letter-spacing: 1px; /* sem uppercase: a fonte não tem maiúsculas acentuadas (Ó, Ç, Õ) */
+}
+
+.rotulo::after {
+  content: '';
+  flex: 1;
+  height: 2px;
+  background-color: #f0e6ff;
+}
+
+/* Grade da Paleta de Cores */
 #paletaCores {
   display: grid;
-  grid-template-columns: repeat(2, 40px);
-  gap: 10px;
-  justify-content: center;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  margin-bottom: 6px;
 }
 
 #paletaCores div {
-  width: 40px;
-  height: 40px;
+  width: 100%;
+  aspect-ratio: 1;
   border: 3px solid #6a49c4;
   cursor: pointer;
   transition: transform 0.1s;
-  box-sizing: border-box;
 }
 
-#paletaCores div:hover {
-  transform: scale(1.1);
+#paletaCores div.selecionada {
   border-color: #ff7eb9;
+  outline: 3px solid #6a49c4;
+  outline-offset: 0;
+  transform: scale(1.08);
 }
 
-/* Div das ferramentas (Limpar e Borracha) */
+/* Div das ferramentas */
 #ferramentas {
   display: flex;
   flex-direction: column;
   gap: 10px;
 }
 
+.grupoBotoes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.grupoBotoes:last-child {
+  margin-bottom: 0;
+}
+
+.grupoBotoes .largo {
+  grid-column: 1 / -1;
+}
+
 #ferramentas button {
   font-family: 'Press Start 2P', cursive;
   font-size: 0.5rem;
-  padding: 10px 5px;
+  line-height: 1.4;
+  min-height: 36px;
+  padding: 8px 4px;
   color: white;
   border: none;
+  border-radius: 2px;
   cursor: pointer;
   text-transform: uppercase;
+  transition: transform 0.1s, border-bottom-width 0.1s, background-color 0.15s;
+}
+
+/* Pincel e Borracha: botões de modo, com destaque na ferramenta ativa */
+#ferramentas .ferrModo {
+  background-color: #f0e6ff;
+  color: #6a49c4;
+  border-bottom: 4px solid #9d72ff;
+}
+
+#ferramentas .ferrModo.ativa {
+  background-color: #6a49c4;
+  color: white;
+  border-bottom-color: #ff7eb9;
+}
+
+#ferramentas .ferrModo.ativa::before {
+  content: '> ';
+}
+
+#ferrDesfazer, #ferrRefazer {
+  background-color: #9d72ff;
+  border-bottom: 4px solid #6a49c4;
 }
 
 #ferrLimpar {
@@ -233,39 +320,106 @@ footer p {
   border-bottom: 4px solid #b71c1c;
 }
 
-#ferrBorracha {
-  background-color: #9e9e9e;
-  border-bottom: 4px solid #616161;
-}
-
 #ferrNovas {
   background-color: #4ecdc4;
   border-bottom: 4px solid #2e7d32;
 }
 
-#aviso-desenvolvimento {
-  position: fixed;
-  top: 20px;
-  right: 20px;
-  background-color: #1e1e24;
-  color: #ffffff;
-  padding: 16px 24px;
-  border-radius: 8px;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
-  font-family: sans-serif;
-  z-index: 9999;
-  border-left: 5px solid #0077b5;
-  animation: deslizar 0.3s ease-out;
+#ferrExportar {
+  background-color: #ff7eb9;
+  border-bottom: 4px solid #c44d85;
 }
 
-/* Animação para surgir suavemente do lado direito */
-@keyframes deslizar {
-  from {
-    transform: translateX(100%);
-    opacity: 0;
+/* ---------- Estados dos botões ---------- */
+
+@media (hover: hover) {
+  #secTamanho button:hover,
+  #ferramentas button:not(:disabled):hover {
+    transform: translateY(-2px);
   }
-  to {
-    transform: translateX(0);
-    opacity: 1;
+
+  #paletaCores div:hover {
+    transform: scale(1.1);
+    border-color: #ff7eb9;
+  }
+}
+
+#secTamanho button:active,
+#ferramentas button:not(:disabled):active {
+  transform: translateY(2px);
+  border-bottom-width: 2px;
+}
+
+#ferramentas button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+button:focus-visible {
+  outline: 3px solid #ff7eb9;
+  outline-offset: 2px;
+}
+
+/* ---------- Responsividade ---------- */
+
+/* Tablets e celulares: ferramentas abaixo do quadro */
+@media (max-width: 760px) {
+  main {
+    padding: 24px 12px;
+    gap: 20px;
+  }
+
+  #areaJogo {
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+  }
+
+  #secUtilidades {
+    width: calc(var(--lado-quadro) + 16px);
+  }
+
+  #paletaCores {
+    gap: 10px;
+  }
+
+  #paletaCores div {
+    max-width: 56px;
+    justify-self: center;
+  }
+
+  #ferramentas button {
+    font-size: 0.55rem;
+  }
+}
+
+/* Telas de toque: áreas de toque maiores */
+@media (pointer: coarse) {
+  #ferramentas button,
+  #secTamanho button {
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 420px) {
+  header h1 {
+    letter-spacing: 1px;
+    text-shadow: 2px 2px 0px #ff7eb9;
+  }
+
+  #quadroPixels {
+    box-shadow: 5px 5px 0px #ff7eb9;
+  }
+
+  #secTamanho {
+    padding: 12px;
+  }
+
+  #secTamanho p {
+    width: 100%;
+  }
+
+  footer p {
+    font-size: 0.5rem;
   }
 }

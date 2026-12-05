@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -22,13 +23,26 @@
         <section id="quadroPixels"></section>
 
         <section id="secUtilidades">
+            <span class="rotulo">Paleta</span>
             <div id="paletaCores"></div>
             <div id="ferramentas">
-                <button id="ferrLimpar">Limpar Tudo</button>
-                <button id="ferrBorracha">Borracha</button>
-                <button id="ferrNovas">Novas Cores</button>
+                <span class="rotulo">Ferramentas</span>
+                <div class="grupoBotoes">
+                    <button id="ferrPincel" class="ferrModo ativa" aria-pressed="true">Pincel</button>
+                    <button id="ferrBorracha" class="ferrModo" aria-pressed="false">Borracha</button>
+                </div>
+                <span class="rotulo">Histórico</span>
+                <div class="grupoBotoes">
+                    <button id="ferrDesfazer" title="Desfazer (Ctrl + Z)" disabled>Desfazer</button>
+                    <button id="ferrRefazer" title="Refazer (Ctrl + Y)" disabled>Refazer</button>
+                </div>
+                <span class="rotulo">Ações</span>
+                <div class="grupoBotoes">
+                    <button id="ferrNovas">Novas Cores</button>
+                    <button id="ferrLimpar">Limpar Tudo</button>
+                    <button id="ferrExportar" class="largo">Exportar PNG</button>
+                </div>
             </div>
-
         </section>
     </section>
 

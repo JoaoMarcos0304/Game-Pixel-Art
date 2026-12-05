@@ -41,7 +41,9 @@ O projeto foi construído puramente com as três tecnologias fundamentais da web
 * [x] **Paleta de Cores:** Seleção de cores para pintar os pixels.
 * [x] **Gerador de Cores:** Opção de gerar novas cores para a paleta.
 * [x] **Limpar Tudo:** Reseta o quadro inteiro para a cor inicial com apenas um clique.
-* [ ] **Borracha:** *(Em desenvolvimento)*
+* [x] **Pincel e Borracha:** Alterne entre pintar e apagar (clique ou arraste, com mouse ou toque). Escolher uma cor na paleta volta ao pincel.
+* [x] **Desfazer e Refazer:** Botões e atalhos `Ctrl + Z` / `Ctrl + Y`; cada movimento de arraste conta como uma única ação.
+* [x] **Exportar PNG:** Baixa somente o desenho, com pixels nítidos e tamanho proporcional à grade.
 
 ---
 
